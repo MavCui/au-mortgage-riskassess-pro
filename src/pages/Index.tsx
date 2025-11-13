@@ -1,7 +1,6 @@
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import MarketInsights from "@/components/MarketInsights";
-import CTA from "@/components/CTA";
 
 const Index = () => {
   return (
@@ -9,7 +8,6 @@ const Index = () => {
       <Hero />
       <Features />
       <MarketInsights />
-      <CTA />
       
       {/* Footer */}
       <footer className="border-t border-border bg-card/50">
