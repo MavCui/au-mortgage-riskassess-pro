@@ -38,6 +38,9 @@ All colors MUST be HSL.
 
     --radius: 0.75rem;
 
+    --brand: 190 95% 50%;
+    --brand-foreground: 215 75% 25%;
+
     --gradient-primary: linear-gradient(135deg, hsl(215, 75%, 25%) 0%, hsl(205, 85%, 35%) 100%);
     --gradient-accent: linear-gradient(135deg, hsl(190, 95%, 50%) 0%, hsl(200, 90%, 60%) 100%);
     --gradient-subtle: linear-gradient(180deg, hsl(210, 30%, 98%) 0%, hsl(210, 35%, 96%) 100%);
@@ -79,6 +82,9 @@ All colors MUST be HSL.
     --input: 215 25% 18%;
     --ring: 190 95% 50%;
 
+    --brand: 215 75% 25%;
+    --brand-foreground: 190 95% 50%;
+
     --gradient-primary: linear-gradient(135deg, hsl(215, 60%, 20%) 0%, hsl(205, 70%, 30%) 100%);
     --gradient-accent: linear-gradient(135deg, hsl(190, 95%, 50%) 0%, hsl(200, 90%, 60%) 100%);
     --gradient-subtle: linear-gradient(180deg, hsl(215, 30%, 8%) 0%, hsl(215, 28%, 12%) 100%);
@@ -87,6 +93,25 @@ All colors MUST be HSL.
     --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4), 0 2px 4px -1px hsl(0 0% 0% / 0.3);
     --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.5), 0 4px 6px -2px hsl(0 0% 0% / 0.3);
     --shadow-glow: 0 0 40px hsl(190 95% 50% / 0.25);
+  }
+}
+
+@layer utilities {
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+  .delay-700 {
+    animation-delay: 700ms;
+  }
+  .delay-1000 {
+    animation-delay: 1000ms;
+  }
+  .fade-bottom {
+    mask-image: linear-gradient(to bottom, white 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, white 80%, transparent 100%);
   }
 }
 
