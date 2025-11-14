@@ -6,14 +6,14 @@ export function HeroSectionDemo() {
   return (
     <HeroSection
       badge={{
-        text: "Australian Mortgage Risk Intelligence",
+        text: "Professional Mortgage Risk Scorecard",
         action: {
           text: "Learn more",
           href: "#features",
         },
       }}
-      title="Data-Driven Home Loan Risk Assessment"
-      description="Advanced ML-powered credit scoring and risk modeling platform. Enhance your lending decisions with predictive analytics, PD/LGD modeling, and real-time market intelligence."
+      title="Advanced Mortgage Risk Scorecard System"
+      description="Professional-Grade PD/LGD/EAD Assessment with Macro-Economic Intelligence. Enhance your lending decisions with advanced ML-powered analytics and real-time market intelligence."
       actions={[
         {
           text: "Get Started",

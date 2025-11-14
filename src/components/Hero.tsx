@@ -25,16 +25,16 @@ const Hero = () => {
 
           {/* Main heading */}
           <h1 className="text-5xl md:text-7xl font-bold text-foreground leading-tight">
-            Data-Driven Home Loan
+            Advanced Mortgage Risk
             <span className="block mt-2 bg-gradient-accent bg-clip-text text-transparent">
-              Risk Assessment
+              Scorecard System
             </span>
           </h1>
 
           {/* Subheading */}
           <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Transform mortgage origination with advanced PD modeling, ML-powered credit scoring, 
-            and real-time risk analytics for the Australian market
+            Professional-Grade PD/LGD/EAD Assessment with Macro-Economic Intelligence. 
+            Transform mortgage origination with ML-powered analytics for the Australian market.
           </p>
 
           {/* CTA Buttons */}
