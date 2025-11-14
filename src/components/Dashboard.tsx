@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { BarChart3, AlertCircle, CheckCircle, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
+import AIRiskReport from "@/components/AIRiskReport";
 
 export default function Dashboard() {
   const [stats, setStats] = useState({
@@ -207,6 +208,11 @@ export default function Dashboard() {
             </p>
           </CardContent>
         </Card>
+      </div>
+
+      {/* AI Risk Management Report */}
+      <div className="mb-8">
+        <AIRiskReport />
       </div>
 
       {/* Recent Assessments */}
