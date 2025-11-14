@@ -16,19 +16,19 @@ export default function RiskCalculator() {
   const [assessment, setAssessment] = useState<any>(null);
   
   const [formData, setFormData] = useState({
-    applicant_name: "",
-    loan_amount: "",
-    property_value: "",
-    mortgage_due: "",
+    applicant_name: "John Smith",
+    loan_amount: "250000",
+    property_value: "400000",
+    mortgage_due: "180000",
     loan_reason: "HomeImp",
-    job_type: "Other",
-    years_on_job: "",
+    job_type: "ProfExe",
+    years_on_job: "8",
     derogatory_records: "0",
     delinquent_lines: "0",
-    credit_age_months: "",
-    recent_inquiries: "0",
-    credit_lines: "",
-    debt_income_ratio: "",
+    credit_age_months: "156",
+    recent_inquiries: "1",
+    credit_lines: "12",
+    debt_income_ratio: "28",
     economic_tier: "AMBER"
   });
 
@@ -346,58 +346,113 @@ export default function RiskCalculator() {
             <CardContent>
               {!assessment ? (
                 <div className="text-center py-12 text-muted-foreground">
-                  <AlertTriangle className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                  <p>Enter application details and click Calculate to see results</p>
+                  <Calculator className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                  <p className="font-medium">Demo Data Loaded</p>
+                  <p className="text-sm mt-2">Click "Calculate Risk Assessment" to see results</p>
                 </div>
               ) : (
                 <div className="space-y-6">
-                  <div className="text-center">
+                  <div className="text-center pb-4 border-b">
                     <Badge className={`${getDecisionColor(assessment.decision)} text-white text-lg px-4 py-2`}>
                       {assessment.decision}
                     </Badge>
+                    <p className="text-sm text-muted-foreground mt-2">
+                      {assessment.decision === 'APPROVE' && 'Application meets all risk criteria for approval'}
+                      {assessment.decision === 'REFER' && 'Application requires manual review by underwriting team'}
+                      {assessment.decision === 'DECLINE' && 'Application does not meet minimum risk requirements'}
+                    </p>
                   </div>
 
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
-                      <span className="text-sm font-medium">Risk Score</span>
-                      <span className="text-2xl font-bold">{assessment.risk_score}</span>
-                    </div>
-
-                    <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
-                      <span className="text-sm font-medium">Risk Grade</span>
-                      <span className={`text-2xl font-bold ${getRiskGradeColor(assessment.risk_grade)}`}>
-                        {assessment.risk_grade}
-                      </span>
-                    </div>
-
-                    <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
-                      <span className="text-sm font-medium">Default Probability</span>
-                      <span className="text-lg font-bold">{(assessment.pd_probability * 100).toFixed(2)}%</span>
-                    </div>
-
-                    <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
-                      <span className="text-sm font-medium">Loss Given Default</span>
-                      <span className="text-lg font-bold">{(assessment.lgd_estimate * 100).toFixed(2)}%</span>
-                    </div>
-
-                    <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
-                      <span className="text-sm font-medium">Expected Loss</span>
-                      <span className="text-lg font-bold">${assessment.expected_loss.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                    </div>
-
-                    <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
-                      <span className="text-sm font-medium">Confidence Score</span>
-                      <span className="text-lg font-bold">{assessment.confidence_score}%</span>
-                    </div>
-
-                    <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
-                      <span className="text-sm font-medium">Economic Tier</span>
-                      <span className="text-lg font-bold">{assessment.economic_tier}</span>
-                    </div>
-
-                    <div className="pt-4 border-t">
+                    <div className="p-4 bg-muted rounded-lg space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">Risk Score</span>
+                        <span className="text-2xl font-bold">{assessment.risk_score}</span>
+                      </div>
                       <p className="text-xs text-muted-foreground">
-                        Model: {assessment.model_version}
+                        Credit score derived from PD using industry-standard logarithmic transformation (300-850 range)
+                      </p>
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="text-muted-foreground">Confidence:</span>
+                        <span className="font-medium">{(assessment.confidence_score * 100).toFixed(0)}%</span>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-muted rounded-lg space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">Risk Grade</span>
+                        <span className={`text-2xl font-bold ${getRiskGradeColor(assessment.risk_grade)}`}>
+                          {assessment.risk_grade}
+                        </span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Basel II-compliant rating scale (A-F) based on probability of default segmentation
+                      </p>
+                    </div>
+
+                    <div className="p-4 bg-muted rounded-lg space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">PD - Probability of Default</span>
+                        <span className="text-lg font-bold">{(assessment.pd_probability * 100).toFixed(2)}%</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Likelihood of borrower defaulting within 12 months, calculated using Random Forest model with macro-economic adjustments
+                      </p>
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="text-muted-foreground">Model:</span>
+                        <span className="font-medium">{assessment.model_version}</span>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-muted rounded-lg space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">LGD - Loss Given Default</span>
+                        <span className="text-lg font-bold">{(assessment.lgd_estimate * 100).toFixed(2)}%</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Expected loss severity if default occurs, adjusted by LTV ratio and loan purpose. Home improvement loans have lower LGD due to property value enhancement
+                      </p>
+                    </div>
+
+                    <div className="p-4 bg-muted rounded-lg space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">EAD - Exposure at Default</span>
+                        <span className="text-lg font-bold">${(assessment.ead_estimate).toLocaleString()}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Total amount at risk if borrower defaults, including outstanding principal and accrued interest
+                      </p>
+                    </div>
+
+                    <div className="p-4 bg-muted rounded-lg space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">Expected Loss (EL)</span>
+                        <span className="text-lg font-bold">${(assessment.expected_loss).toLocaleString()}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Expected credit loss calculated as: EL = PD × LGD × EAD. Used for capital reserve requirements and pricing
+                      </p>
+                    </div>
+
+                    <div className="p-4 bg-muted rounded-lg space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">Data Confidence Score</span>
+                        <span className="text-lg font-bold">{(assessment.confidence_score * 100).toFixed(1)}%</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Assessment reliability based on data completeness. Higher scores indicate more complete borrower information
+                      </p>
+                    </div>
+
+                    <div className="p-4 bg-muted rounded-lg space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">Economic Scenario</span>
+                        <span className="text-lg font-bold">{assessment.economic_tier}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        {assessment.economic_tier === 'GREEN' && 'Strong economy: low unemployment (3-4%), stable rates, low credit spreads'}
+                        {assessment.economic_tier === 'AMBER' && 'Moderate stress: rising unemployment (5-6%), elevated rates, wider credit spreads'}
+                        {assessment.economic_tier === 'RED' && 'Severe stress: high unemployment (8%+), crisis-level rates, significant credit spread expansion'}
                       </p>
                     </div>
                   </div>
