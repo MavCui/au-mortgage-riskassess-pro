@@ -26,7 +26,7 @@ export default function Navigation() {
             </div>
             <div className="hidden sm:block">
               <h1 className="text-xl font-bold">RiskAssess Pro</h1>
-              <p className="text-xs text-muted-foreground">Mortgage Risk Management</p>
+              <p className="text-xs text-muted-foreground">Advanced Mortgage Risk Scorecard System</p>
             </div>
           </Link>
 
