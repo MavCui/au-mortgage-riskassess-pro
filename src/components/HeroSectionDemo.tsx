@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/ui/hero-section";
 import { Icons } from "@/components/ui/icons";
+import { Calculator } from "lucide-react";
 import riskDashboardDemo from "@/assets/risk-dashboard-demo.jpg";
 
 export function HeroSectionDemo() {
@@ -17,14 +18,14 @@ export function HeroSectionDemo() {
       actions={[
         {
           text: "Get Started",
-          href: "#demo",
+          href: "/",
           variant: "hero",
         },
         {
-          text: "View GitHub",
-          href: "https://github.com",
+          text: "View Calculator",
+          href: "/calculator",
           variant: "accent",
-          icon: <Icons.gitHub className="h-5 w-5" />,
+          icon: <Calculator className="h-5 w-5" />,
         },
       ]}
       image={{
