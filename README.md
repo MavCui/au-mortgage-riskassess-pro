@@ -280,15 +280,6 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 🔗 Links
-
-- **GitHub Repository:** [https://github.com/ZhanlinCui/au-mortgage-riskassess-pro](https://github.com/ZhanlinCui/au-mortgage-riskassess-pro)
-- **GitHub Settings:** [https://github.com/ZhanlinCui/au-mortgage-riskassess-pro/settings](https://github.com/ZhanlinCui/au-mortgage-riskassess-pro/settings)
-
-## 📧 Contact
-
-For questions, support, or inquiries, please open an issue on GitHub.
-
 ---
 
 **Built with ❤️ for the Australian financial services industry**
