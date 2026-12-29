@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme-cover.webp" alt="AU Mortgage Risk: a house built from playing cards" width="100%">
+</p>
+
 # AU Mortgage Risk Assessment
 
 **A mortgage risk workbench prototype: loan details in, an explainable credit decision out.**
